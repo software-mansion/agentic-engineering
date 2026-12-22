@@ -534,7 +534,17 @@ With Spec-Driven Development, you can:
   ```
 
 
-## The Takeaway
+## Conclusions (2026-12-22)
 
-When generating code is easy, your real skill lies in defining and constraining the solution space for your AI agent.
-You cannot enforce and manage boundaries well, if they remain buried in Slack threads, scattered across git logs and test cases, or trapped in the undocumented tribal knowledge of rotating stakeholders.
+After trying this approach a few times, I found that maintaining requirements becomes unmanageable and unnecessary indirection. Requirements change constantly during development, because it's easier to say what is wrong than what we want.
+Ownership changes implicitly. When AI generates an extra requirement, the developer becomes its owner by merging it, and the business stakeholder implicitly approves it once code ends up on production.
+
+I ended up using executable tests to enforce the specification, and commit descriptions to capture the business context.
+
+I still find specs useful as an occasional audit.
+After a period of chaotic development, I generate a spec to see what AI thinks is a requirement and why it exists.
+This lets me check what is being shipped and loosen up the solution space, to make AI agents end up in local optima less often.
+
+What seems to work better than SDD is storing business-related docs in the repo.
+I can ask an agent what to work on next, define the next batch of work, and let that agent coordinate work across multiple subagents.
+At the time of writing, letting a coordinator run in a loop for a long time to reach business goals doesn't work well enough, but that may change quickly.
