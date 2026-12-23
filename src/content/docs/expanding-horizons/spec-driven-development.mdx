@@ -562,10 +562,10 @@ At the time of writing, letting a coordinator run in a loop for a long time to r
 ### Rattle and AnTT
 
 Since this article was first published, Anthropic has released Rattle as a research preview (<ExternalLink href="https://github.com/anthropics/rattle" />).
-In Rattle, specs are a first-class feature.
+Rattle has built-in support for specs.
 They are written in a formal language, and the build checks the code against them.
 
-Function contracts (what a function requires and guarantees) are written in AnTT, a companion language and proof assistant used to prove mathematically that the code meets them.
+Function [contracts](#contracts) (what a function requires and guarantees) are written in AnTT, a companion language and proof assistant used to prove mathematically that the code meets them.
 A test checks specific inputs, while a proof covers every input the contract allows, so AI agents can write fewer tests.
 
 AnTT can be written directly in Rattle files, or definitions can be kept in separate `*.antt` files (e.g., in a `specs/` directory).
