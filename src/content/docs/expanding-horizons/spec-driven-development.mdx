@@ -13,6 +13,8 @@ import ExternalLink from "../../../components/ExternalLink.astro";
 
 ---
 
+**Update (2026-12-23):** Added [conclusions](#why-i-stopped-maintaining-markdown-spec-files) and a section on [Rattle and AnTT](#rattle-and-antt).
+
 ## Playing the Long Game
 
 Creating a successful product in the age of LLMs has shifted focus from implementation toward deciding what to build.
@@ -343,6 +345,10 @@ There is no official industry machine-friendly standard for spec files (or at le
 - **Multi-layer translation pipeline:** Introduces another indirection (e.g., `Prompt → Spec → (optionally) Acceptance Scenarios → Tests → Implementation`).
 - **Requires custom tooling:** Ideally, connections between requirements and test cases should be programmatically enforced.
 
+### Formal Verification
+
+Formal verification means proving mathematically that code meets its spec.
+See [Rattle and AnTT](#rattle-and-antt).
 
 ## What is the Purpose of a Specification?
 
@@ -390,7 +396,7 @@ Concepts at the same abstraction level should be kept close to each other.
 
 `contract = interface + behavioral rules`
 
-A contract is a spec file focused on interactions between independent system components or actors.
+A contract can be a spec file focused on interactions, usually between independent system components or actors.
 
 Changing them carries consequences, such as breaking downstream dependents, violating SLAs, or damaging trust.
 
@@ -534,7 +540,32 @@ With Spec-Driven Development, you can:
   ```
 
 
-## The Takeaway
+## Update (2026-12-23)
 
-When generating code is easy, your real skill lies in defining and constraining the solution space for your AI agent.
-You cannot enforce and manage boundaries well, if they remain buried in Slack threads, scattered across git logs and test cases, or trapped in the undocumented tribal knowledge of rotating stakeholders.
+### Why I Stopped Maintaining Markdown Spec Files
+
+After trying this approach a few times, I found that it adds unnecessary indirection and quickly becomes unmanageable.
+Requirements change constantly during development, because it's easier to say what is wrong than what we want.
+Ownership also shifts implicitly.
+When AI generates an extra requirement, the developer becomes its owner by merging it, and the business stakeholder implicitly approves it once the code reaches production.
+
+I ended up using executable tests to enforce the specification, and commit descriptions to capture the business context.
+
+I still find specs useful as an occasional audit.
+After a period of chaotic development, I generate a spec to see what AI thinks is a requirement and why it exists.
+This lets me check what is being shipped and loosen the solution space, so that AI agents get stuck in local optima less often.
+
+What seems to work better than maintaining these spec files is keeping unstructured business-related docs in the repo.
+I can ask an agent what to work on next, define the next batch of work, and let that agent coordinate it across multiple subagents.
+At the time of writing, letting a coordinator run in a loop for a long time to reach business goals doesn't work well enough, but that may change quickly.
+
+### Rattle and AnTT
+
+Since this article was first published, Anthropic has released Rattle as a research preview (<ExternalLink href="https://github.com/anthropics/rattle" />).
+Rattle has built-in support for specs.
+They are written in a formal language, and the build checks the code against them.
+
+Function [contracts](#contracts) (what a function requires and guarantees) are written in AnTT, a companion language and proof assistant used to prove mathematically that the code meets them.
+A test checks specific inputs, while a proof covers every input the contract allows, so AI agents can write fewer tests.
+
+AnTT can be written directly in Rattle files, or definitions can be kept in separate `*.antt` files (e.g., in a `specs/` directory).
