@@ -36,6 +36,11 @@ That way, repeated similar requests do not have to be processed from scratch.
 - <ExternalLink href="https://x.com/trq212/status/2024574133011673516" />
 - <ExternalLink href="https://platform.openai.com/docs/guides/prompt-caching?utm_source=chatgpt.com" />
 
+Caching makes a long thread cheaper, not free: every step still re-reads it.
+In one measured week of Claude Code transcripts (65,487 requests), cache reads made up 65% of the tokens' weight at API prices, and a step at 400–700k tokens of context weighed 3.4 times as much as a step under 100k:
+
+- <ExternalLink href="https://harnsy.dev/blog/claude-code-usage-limits-context-window" />
+
 ## Compaction
 
 TL;DR: Compaction extends the effective context length for long-running conversations and tasks by automatically summarizing older context when a thread approaches the context window limit.
